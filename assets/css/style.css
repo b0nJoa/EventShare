@@ -1,0 +1,817 @@
+/* =========================
+   TOKENS / RESET
+   ========================= */
+:root{
+  /* Dark app tokens (dashboard vb.) */
+  --bg:#0b1220;
+  --text:#eaf0ff;
+  --muted:#a8b3cf;
+  --border:rgba(255,255,255,.08);
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+  --primary:#6d5efc;
+  --primary2:#18c0ff;
+  --danger:#ff4d6d;
+  --ok:#2ee59d;
+
+  /* Wix / hero tokens */
+  --olive:#3f5f45;
+  --olive2:#27402c;
+  --cream:#f3f1ea;
+
+  --hero-green: rgba(39,64,44,.92);
+  --hero-green-soft: rgba(39,64,44,.72);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: var(--text);
+  background:
+    radial-gradient(900px 600px at 10% -10%, rgba(109,94,252,.35), transparent 55%),
+    radial-gradient(800px 500px at 100% 10%, rgba(24,192,255,.22), transparent 50%),
+    radial-gradient(900px 700px at 40% 120%, rgba(46,229,157,.18), transparent 55%),
+    var(--bg);
+}
+
+a{ color:inherit; text-decoration:none; }
+a:hover{ opacity:.9; text-decoration:underline; }
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:28px 18px 60px;
+}
+
+/* =========================
+   HERO PAGES (Login / Signup)
+   body veya wrapper: class="hero-page"
+   ========================= */
+.hero-page{
+  min-height:100vh;
+  background:
+  linear-gradient(
+    180deg,
+    rgba(212, 210, 206, 0.65),
+    rgba(243, 241, 234, 0.28)
+  ),
+  url("/eventphoto/assets/img/dashboard-bg.jpg");
+  background-size:cover !important;
+  background-position:center !important;
+  background-attachment: fixed;
+  color: var(--olive2);
+}
+
+.hero-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 0;
+}
+
+.hero-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color: var(--olive2);
+}
+
+.hero-menu{
+  display:flex;
+  gap:18px;
+  font-size:13px;
+  color: rgba(39,64,44,.85);
+}
+.hero-menu a{ color:inherit; }
+
+.hero-center{
+  display:grid;
+  place-items:center;
+  padding:48px 0 64px;
+}
+
+.hero-eyebrow{
+  font-style:italic;
+  letter-spacing:.3px;
+  color: rgba(39,64,44,.80);
+  margin-bottom:10px;
+  text-align:center;
+}
+
+/* “Professional Event...” ile “Join the Gallery...” aynı olsun */
+.hero-headline,
+.hero-title,
+.hero-page h1{
+  font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: .6px;
+  line-height: 1.12;
+  text-align:center;
+  color: var(--hero-green);
+  text-shadow: 0 3px 10px rgba(0,0,0,.18);
+  font-size: clamp(34px, 4.6vw, 64px);
+  margin: 0 0 24px;
+}
+
+.hero-card{
+  width:min(560px, 92vw);
+  border:1px solid rgba(39,64,44,.18);
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+  padding: 18px;
+}
+
+/* Login / Signup küçük başlık (“Login”, “Sign up”) */
+.hero-card .card-title,
+.hero-card h2,
+.hero-card h3{
+  margin:0 0 12px;
+  color: var(--olive2);
+  font-weight: 800;
+}
+
+/* Form label (Full name / Email / Password / Role) */
+.hero-card label,
+.hero-card .label,
+.hero-card .field-label{
+  display:block;
+  margin:10px 0 6px;
+  color: var(--hero-green);
+  font-weight: 700;
+}
+
+/* Inputs */
+.hero-card input,
+.hero-card select,
+.hero-card textarea{
+  width:100%;
+  padding:12px 12px;
+  border-radius: 12px;
+  border:1px solid rgba(39,64,44,.25);
+  background: rgba(255,255,255,.72);
+  color: var(--olive2);
+  outline:none;
+}
+.hero-card input:focus,
+.hero-card select:focus,
+.hero-card textarea:focus{
+  box-shadow: 0 0 0 3px rgba(63,95,69,.16);
+  border-color: rgba(63,95,69,.45);
+}
+
+/* Placeholder okunurluk */
+.hero-card input::placeholder,
+.hero-card textarea::placeholder{
+  color: var(--hero-green-soft);
+  opacity: 1;
+}
+.hero-card input::-webkit-input-placeholder{
+  color: var(--hero-green-soft);
+  opacity: 1;
+}
+
+/* Buttons */
+.hero-btn,
+.hero-card button,
+.hero-card .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(39,64,44,.35);
+  background: rgba(255,255,255,.35);
+  color: var(--olive2);
+  font-weight: 800;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.hero-btn:hover,
+.hero-card button:hover,
+.hero-card .btn:hover{
+  background: rgba(255,255,255,.55);
+  transform: translateY(-1px);
+}
+
+/* Helper text */
+.hero-help{
+  margin-top:12px;
+  font-size:13px;
+  color: rgba(39,64,44,.82);
+}
+.hero-help a{ color: var(--olive2); }
+
+/* Alerts */
+.hero-alert{
+  border:1px solid rgba(255,77,109,.35);
+  background: rgba(255,77,109,.12);
+  color: #7a2131;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   WIX PAGES (Dashboard / Access / Album view)
+   wrapper: class="wix-page"
+   ========================= */
+.wix-page{
+  min-height:100vh;
+  background:
+    linear-gradient(180deg, rgba(243,241,234,.30), rgba(243,241,234,.35)),
+    url("/eventphoto/assets/img/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--olive2);
+}
+
+.wix-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding: 18px 0 10px;
+}
+
+.wix-title{
+  margin:0;
+  font-size:18px;
+  letter-spacing:.2px;
+  color: var(--olive2);
+}
+.wix-sub{
+  margin:4px 0 0;
+  font-size:13px;
+  color: rgba(39,64,44,.80);
+}
+
+.wix-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(39,64,44,.35);
+  background: rgba(255,255,255,.40);
+  color: var(--olive2);
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration:none;
+  backdrop-filter: blur(10px);
+  transition:.15s ease;
+}
+.wix-btn:hover{
+  background: rgba(255,255,255,.55);
+  transform: translateY(-1px);
+}
+
+.wix-card{
+  border:1px solid rgba(39,64,44,.18);
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+  padding: 14px;
+}
+
+.wix-h2{
+  margin: 8px 0 10px;
+  color: var(--olive2);
+  font-size:16px;
+  font-weight: 900;
+}
+.wix-hint{
+  color: rgba(39,64,44,.78);
+  font-size:13px;
+}
+
+/* Access form readability */
+.wix-page .wix-card label,
+.wix-page .wix-card .field-label{
+  color: var(--hero-green);
+  font-weight: 800;
+}
+
+.wix-page .wix-card input,
+.wix-page .wix-card select{
+  color: rgba(31,61,43,.92);
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(39,64,44,.28);
+  padding: 12px 12px;
+  border-radius: 12px;
+}
+.wix-page .wix-card input::placeholder{
+  color: rgba(39,64,44,.55);
+  opacity:1;
+}
+.wix-page .wix-card input::-webkit-input-placeholder{
+  color: rgba(39,64,44,.55);
+  opacity:1;
+}
+
+/* Autofill */
+.wix-page .wix-card input:-webkit-autofill{
+  -webkit-text-fill-color: rgba(31,61,43,.92) !important;
+  box-shadow: 0 0 0px 1000px rgba(255,255,255,.92) inset !important;
+  border: 1px solid rgba(39,64,44,.28) !important;
+}
+
+/* =========================
+   OLIVE GREEN THEME (rgb 99,107,47)
+   ========================= */
+
+/* HERO HEADLINE (LOGIN + SIGNUP) */
+.hero-page h1,
+.hero-title,
+.hero-headline{
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 520 !important;
+  letter-spacing: .6px !important;
+  text-align: center !important;
+  color: rgba(59, 93, 14, 0.92) !important;
+  text-shadow: 0 5px 12px rgba(0,0,0,.18) !important;
+}
+
+/* HERO SUBTITLE / CARD TITLE (Login / Signup) */
+.hero-card .card-title{
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  letter-spacing: .3px !important;
+  color: rgba(37, 70, 9, 0.75) !important;
+}
+
+/* FORM LABELS (Email, Password, Full Name, Role) */
+.hero-page label,
+.hero-page .label{
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: .3px !important;
+  color: rgba(55, 109, 11, 0.65) !important;
+}
+
+/* INPUT TEXT */
+.hero-page input,
+.hero-page select{
+  color: rgba(87, 98, 15, 0.9) !important;
+}
+
+/* PLACEHOLDER */
+.hero-page input::placeholder,
+.hero-page select::placeholder{
+  color: rgba(96, 108, 17, 0.5) !important;
+  opacity: 1 !important;
+}
+
+/* Safari placeholder fix */
+.hero-page input::-webkit-input-placeholder{
+  color: rgba(23, 61, 8, 0.78) !important;
+}
+/* Dashboard (site-page) da hero fotoğrafını kullansın */
+.site-page{
+  background:
+    linear-gradient(180deg, rgba(243,241,234,.30), rgba(243,241,234,.35)),
+    url("/eventphoto/assets/img/hero.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+/* Section başlıkları */
+.wix-h2,
+.hero-card .card-title {
+  font-weight: 550;                 /* önce 700-800 idi */
+  color: rgba(23, 61, 8, 0.78);     /* warm & koyu yeşil */
+  letter-spacing: .2px;
+}
+/* Form label'ları – daha ince ama net */
+.label,
+.field-label,
+.hero-card label {
+  font-weight: 500;                 /* çok ince değil */
+  color: rgba(23, 61, 8, 0.78);
+  letter-spacing: .15px;
+}
+/* Hint & açıklamalar */
+.wix-hint,
+.hero-help,
+.no-albums-desc {
+  font-weight: 450;                 /* hafif */
+  color: rgba(23, 61, 8, 0.78);
+}
+/* Input text */
+.hero-input,
+.field-input,
+.wix-card input {
+  font-weight: 500;
+  color: rgba(23, 61, 8, 0.78);
+}
+/* Guest Album Access – Email & Access Code kesin düzeltme */
+
+/* Label olarak geçen her şey */
+.wix-card label,
+.wix-card .label,
+.wix-card strong,
+.wix-card b {
+  font-weight: 500 !important;                 /* daha ince */
+  color: rgba(23, 61, 8, 0.78) !important ;    /* warm koyu yeşil */
+  letter-spacing: .15px;
+}
+
+/* Özellikle input önündeki metinler */
+.wix-card label span,
+.wix-card .label span {
+  font-weight: 500 !important;
+  color: rgba(23, 61, 8, 0.78) !important;
+}
+
+
+/* Dashboard ve diğer tüm sayfalar dashboard-bg */
+body.site-page,
+body.wix-page{
+  background:
+    linear-gradient(180deg, rgba(243,241,234,.18), rgba(243,241,234,.14)),
+    url("/eventphoto/assets/img/dashboard-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+.wix-table{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:16px;
+}
+
+.wix-table th, .wix-table td{
+  padding:10px 12px;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.92);
+  font-size:14px;
+}
+
+.wix-table th{
+  color: rgba(255,255,255,0.75);
+  font-weight:600;
+}
+/* =========================
+   DASHBOARD PALET (BİREBİR)
+   Admin panel tabloları dahil
+   ========================= */
+
+:root{
+  --wix-text: rgba(60, 66, 30, 0.95);
+  --wix-text-strong: rgba(45, 52, 22, 0.98);
+  --wix-muted: rgba(60, 66, 30, 0.70);
+
+  --wix-glass: rgba(255,255,255,0.55);
+  --wix-glass-2: rgba(255,255,255,0.42);
+  --wix-border: rgba(60, 66, 30, 0.18);
+
+  --wix-pill-bg: rgba(60, 66, 30, 0.12);
+}
+
+/* Kart/section yazıları (admin panelde okunurluk) */
+.wix-section, .wix-card, .wix-card *{
+  color: var(--wix-text) !important;
+  font-weight: 400 !important; /* ince ama okunur */
+}
+
+/* Başlıklar */
+.wix-h2, .wix-title{
+  color: var(--wix-text-strong) !important;
+  font-weight: 600 !important;
+}
+
+.wix-hint, .wix-sub{
+  color: var(--wix-muted) !important;
+  font-weight: 400 !important;
+}
+
+/* Kart cam efekti - dashboard gibi */
+.wix-card{
+  background: var(--wix-glass) !important;
+  border: 1px solid var(--wix-border) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Tablo okunurluk */
+.wix-table{
+  color: var(--wix-text) !important;
+}
+
+.wix-table th{
+  background: rgba(255,255,255,0.65) !important;
+  color: var(--wix-text-strong) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--wix-border) !important;
+}
+
+.wix-table td{
+  background: rgba(255,255,255,0.35) !important;
+  color: var(--wix-text) !important;
+  font-weight: 400 !important;
+  border-bottom: 1px solid rgba(60,66,30,0.10) !important;
+}
+
+/* Pill’ler (Yes/No, privacy vs) dashboard tonu */
+.wix-pill{
+  background: var(--wix-pill-bg) !important;
+  color: var(--wix-text-strong) !important;
+  border: 1px solid rgba(60,66,30,0.16) !important;
+  font-weight: 500 !important;
+}
+
+/* Butonlar (dashboard ile aynı his) */
+.wix-btn{
+  background: rgba(255,255,255,0.55) !important;
+  border: 1px solid var(--wix-border) !important;
+  color: var(--wix-text-strong) !important;
+  font-weight: 500 !important;
+}
+
+.wix-btn:hover{
+  background: rgba(60,66,30,0.10) !important;
+}
+/* LOGIN + SIGNUP = dashboard-bg (force) */
+body.hero-page{
+  background:
+    linear-gradient(180deg, rgba(212,210,206,0.65), rgba(243,241,234,0.28)),
+    url("/eventphoto/assets/img/dashboard-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* ===== Album masonry (Instagram/Pinterest) ===== */
+/* ===== Album grid fix (Pinterest / Instagram like) ===== */
+.masonry{
+  /* eski column masonry varsa ezsin */
+  column-count: initial !important;
+  column-gap: initial !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  gap: 18px !important;
+  align-items: start !important;
+}
+
+.photo-card{
+  width: 100% !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.55) !important;
+  border: 1px solid rgba(60,66,30,.18) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.12) !important;
+}
+
+.photo-media{ position: relative !important; }
+
+.photo-img{
+  width: 100% !important;
+  height: auto !important;      /* çok kritik */
+  display: block !important;
+  object-fit: cover !important;
+  border-radius: 18px !important;
+  filter: none !important;      /* blur oluyorsa kapat */
+  transform: none !important;
+}
+
+.photo-meta{
+  padding: 12px 12px 14px !important;
+  color: rgba(45,52,22,.98) !important;
+}
+@media (max-width: 980px){ .masonry{ column-count: 2; } }
+@media (max-width: 640px){ .masonry{ column-count: 1; } }
+
+.photo-card{
+  break-inside: avoid;
+  margin: 0 0 16px;
+  display: inline-block;
+  width: 100%;
+  border: 1px solid rgba(60,66,30,0.18);
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+  overflow: hidden;
+}
+
+.photo-media{ position: relative; }
+.photo-img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* overlay buttons */
+.photo-overlay{
+  position:absolute;
+  left:12px; right:12px; bottom:12px;
+  display:flex; gap:8px; justify-content:flex-start; flex-wrap:wrap;
+  opacity:0;
+  transform: translateY(6px);
+  transition: .15s ease;
+}
+.photo-media:hover .photo-overlay{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* badges */
+.photo-top{ position:absolute; left:12px; top:12px; }
+.badge{
+  display:inline-flex;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  border:1px solid rgba(60,66,30,0.18);
+  background: rgba(255,255,255,0.65);
+  color: rgba(45,52,22,0.98);
+}
+
+/* text readability */
+.photo-meta{
+  padding: 12px 12px 14px;
+  color: rgba(60,66,30,0.95);
+}
+.photo-title{
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(45,52,22,0.98);
+  word-break: break-word;
+}
+.photo-tags{
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(60,66,30,0.70);
+  word-break: break-word;
+}
+
+/* comments row */
+.photo-comments{ margin-top: 10px; }
+.comment-row{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+.comment-row input{
+  flex:1;
+  padding:10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(60,66,30,0.18);
+  background: rgba(255,255,255,0.75);
+  color: rgba(45,52,22,0.98);
+}
+
+/* small button class (you already use wix-btn small) */
+.wix-btn.small{
+  padding:8px 12px;
+  font-size:12px;
+}
+/* ===== Lightbox / Modal (Instagram View) ===== */
+body.modal-open{ overflow:hidden; }
+
+.modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal.hidden{ display:none !important; }
+
+.modal-backdrop{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal-panel{
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 94vw);
+  height: min(82vh, 760px);
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-img{
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-close{
+  position:absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(0,0,0,.35);
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+.modal-close:hover{ background: rgba(0,0,0,.55); }
+/* === Kartları aynı hizada yapmak için === */
+
+/* 1) Foto alanı sabit yükseklik */
+.photo-media{
+  height: 340px !important;     /* istersen 300-420 arası oynat */
+  overflow: hidden !important;
+  border-radius: 18px !important;
+}
+
+.photo-media .photo-img{
+  height: 100% !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+/* 2) Meta alanı tek satır + sabit görünüm */
+.photo-title{
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;   /* max 2 satır */
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.photo-tags{
+  display: -webkit-box !important;
+  -webkit-line-clamp: 1 !important;   /* max 1 satır */
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.photo-comments .comments-box{
+  max-height: 120px !important;
+  overflow: auto !important;
+}
+.album-cover{
+  width: 40%;
+  aspect-ratio: 1 / 1;         
+  max-height: 180px;           
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(60,66,30,0.18);
+  background-color: rgba(255,255,255,0.35);
+  overflow: hidden;
+}
+.wix-card:has(pre) { display: none; }
+.share-link-wrap {
+  position: relative;
+  max-width: 420px;
+}
+
+.share-link-input {
+  padding-right: 44px; /* buton için yer */
+}
+
+.copy-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0,0,0,0.05);
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.share-link-wrap:hover .copy-btn {
+  opacity: 1;
+}
+
+.copy-btn:hover {
+  background: rgba(0,0,0,0.12);
+}
